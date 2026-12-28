@@ -243,9 +243,15 @@ function exerciseList(focus){
   exerciseList("");
  };filter();
 }
+function progressList(items,safety=false){
+ const title=safety?"Freeride safety":"Level progress";
+ const heading=`${title}<span>${items.length} ${safety?"topics":"skills"}</span>`;
+ const intro=safety?"What riders should know":"I can…";
+ return details(heading,`<strong>${intro}</strong><ul>${items.map(item=>`<li>${item}</li>`).join("")}</ul>`,safety?"panel progressList":"plain progressList");
+}
 function levelGuide(target){
  main.innerHTML=`<article class="collection reference"><h1>Snowboard levels</h1>
- <p>Whistler Blackcomb · Match the rider’s current ability. Check control and confidence across different conditions and pitches before moving up.</p>
+ <p>Whistler Blackcomb · Match the rider’s current ability. Open <b>Level progress</b> for skills to watch on snow.</p>
  <div class="levelList">${wbLevels.map(({title,ability,goal,label},i)=>{
   const n=i+1;
   return `<section id="wb${label?"6plus":n}" class="panel description level${Math.min(n,6)}" aria-label="Level ${label||n}">
@@ -253,10 +259,12 @@ function levelGuide(target){
    <p class="can">${ability}</p>
    ${goal?`<p class="aim"><strong>Working on</strong> ${goal}</p>`:""}
    ${splits[n-1]?details("Ask the rider",riderPrompts(n),"plain"):""}
+   ${levelProgress[i]?progressList(levelProgress[i]):""}
    ${n<=levels.length?`<div class="lessonLinks"><span>Lesson</span>${ageLinks(n)}</div>`:""}
   </section>`;
  }).join("")}</div>
- <p class="note">Progress depends on confidence, age, coordination, strength and conditions. At Levels 5 and 6, choose tactics to suit the terrain and snow.</p></article>`;
+ ${progressList(freerideTopics,true)}
+ <p class="note">Check control and confidence across different conditions and pitches before moving up. Progress varies with age, coordination and strength. At Levels 5 and 6, choose tactics to suit the terrain and snow.</p></article>`;
  if(/^[1-6]$/.test(target))$("#wb"+target).scrollIntoView();
 }
 let previous=[];

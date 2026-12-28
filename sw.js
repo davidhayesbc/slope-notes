@@ -1,5 +1,5 @@
 const prefix="slope-notes-"+self.registration.scope+"-";
-const release=8;
+const release=9;
 const version=prefix+release;
 const base=new URL("./",self.location.href);
 const files=["index.html","style.css","content.js","plans.js","warmups.js","groups.js","coaching.js","app.js","peaks.svg","icon-192.png","icon-512.png","app.webmanifest"].map(s=>new URL(s,base).href);

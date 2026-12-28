@@ -158,6 +158,15 @@ details[open]>summary:after{transform:rotate(225deg);top:25px}
 .plain>summary:after{top:17px;right:9px}
 .plain[open]>summary:after{top:21px}
 .plain>.inside{padding:0 0 10px}
+.description .progressList{border-top:1px solid var(--line)}
+.description .progressList+.lessonLinks{margin-top:0}
+.progressList>summary{display:flex;align-items:center;gap:8px;flex-wrap:wrap;color:var(--blue)}
+.progressList>summary span{background:var(--tint,var(--field,#edf4fc));color:var(--ink,var(--muted));font-weight:650;font-size:.81rem;border-radius:16px;padding:2px 9px}
+.progressList .inside strong{font-size:.94rem}
+.progressList ul{padding-left:21px;margin:0}
+.progressList li{padding:7px 0 7px 2px;line-height:1.4}
+.progressList li::marker{color:var(--ink,var(--blue))}
+.progressList li+li{border-top:1px solid var(--line)}
 .warm .exercise{margin-bottom:2px}
 .check{background:#e4f7ef;border-color:#badfce;margin:18px 0 12px}
 .moves{justify-content:space-between}

@@ -102,3 +102,83 @@ const wbLevels=[
  {title:"Advanced and off-piste",ability:"I can vary turn shape and speed with control and rhythm on advanced and off-piste terrain.",goal:"Adapt my riding to changing conditions and maintain rhythm and flow across turn shapes and speeds."},
  {title:"Expert terrain",ability:"I can use any turn shape to manage speed, board performance and line choice on expert terrain.",label:"6+"}
 ];
+
+// Observations from the supplied progress card. Keep these separate from WB placement.
+const levelProgress=[
+ [
+  "Put on, take off and carry my own snowboard.",
+  "Place my board safely on the ground.",
+  "Ride straight on a gentle slope.",
+  "Sideslip on both toe and heel edges.",
+  "Stand up with little help.",
+  "Do a pendulum (falling leaf) on both edges.",
+  "Traverse across the hill and slide to a stop.",
+  "Stay balanced in a good riding position."
+ ],
+ [
+  "Make single toe and heel turns on gentle slopes.",
+  "Take responsibility for my equipment.",
+  "Stand up by myself.",
+  "Control my speed throughout the turn.",
+  "Link turns with good balance and very little upper-body counter-rotation.",
+  "Stay balanced over small bumps or rolls.",
+  "Link turns with good control on green runs.",
+  "Look uphill before starting to ride.",
+  "Ride safely with my group."
+ ],
+ [
+  "Turn with equal confidence on heels and toes.",
+  "Vary my turn shape to control speed.",
+  "Manage pressure over uneven terrain.",
+  "Get a little air off a small jump or bump.",
+  "Use my lower body to help steer without counter-rotating my upper body.",
+  "Link turns on blue runs.",
+  "Choose a safe place to stop and stop there.",
+  "Explain how to merge onto a run and who has the right of way."
+ ],
+ [
+  "Spray snow to the side as I turn (“spray the trees”).",
+  "Turn on uneven, ungroomed terrain.",
+  "Link turns on black runs.",
+  "Traverse moguls on both edges.",
+  "Make rail-to-rail turns on a cat track.",
+  "Ride switch on green runs.",
+  "Ollie and nollie while riding.",
+  "Approach small terrain park features with appropriate speed and good body position.",
+  "Choose my own line on blue runs and pick a safe place to stop."
+ ],
+ [
+  "Carve long-radius turns on green runs.",
+  "Turn confidently on all black runs in powder and cut-up snow.",
+  "Choose my own line through moguls.",
+  "Ride switch on groomed blue runs.",
+  "Turn through gladed tree runs.",
+  "Ride down a narrow corridor.",
+  "Ride 50–50 on small rails.",
+  "Do a straight air off a small jump and land safely on the transition.",
+  "Do 180s across the fall line.",
+  "Set up and adjust my bindings.",
+  "Identify terrain hazards and inspect them from a safe location."
+ ],
+ [
+  "Adapt to all types of terrain and snow conditions.",
+  "Carve long and short turns on blue terrain.",
+  "Keep a steady rhythm in short-radius turns.",
+  "Choose a safe line through an advanced gladed run.",
+  "Make jump turns on steep terrain.",
+  "Change edges before the fall line and make round turns.",
+  "Choose an aggressive line through moguls.",
+  "Do a fall-line 180 off a small jump.",
+  "Boardslide a small box or rail."
+ ]
+];
+const freerideTopics=[
+ "Terrain park and School Yard etiquette",
+ "How to jump safely",
+ "Why and how to spot a jump",
+ "How to inspect terrain features",
+ "How to use terrain park features",
+ "Riding safely through the Castle runs",
+ "What tree wells are",
+ "Riding safely through gladed tree runs"
+];
