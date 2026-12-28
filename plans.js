@@ -33,18 +33,55 @@ const phaseNumbers={young:[1,2,2],standard:[1,1,2,3],control:[3,3],two:[3,4,4,5,
 for(const [key,stages] of Object.entries(starts)){
  stages.forEach((s,i)=>s.phase=phaseNumbers[key][i]);
 }
+// WB levels describe placement. These are coaching options for riders who
+// already link turns. The chapter 6 focuses build on QuickRide Flow.
+const groom="Choose open groomed terrain with room to finish turns. Check uphill and leave space for others.";
+const smallBumps="Use small bumps on an easy blue. Start with a traverse on each edge.";
+const easy="Use familiar, easy terrain with a consistent pitch. Keep the whole group in sight.";
+const choose="Check the line from a safe spot. Look for merges, changes in snow and places to stop in view from above.";
+function focusStep(title,goal,main,more,check,terrain,ref,skill,simple,challenge){
+ return {...stage(title,goal,main,more,check,ref),phase:5,terrain,mix:[skill,simple,challenge]};
+}
+starts.four=[
+ focusStep("Early edge","Build grip earlier in groomed turns.","clock spray","sponsor pour fish","Look for spray to the sides on both turns and flexion just after the edge change.",groom,"D9 · R175–176","E","Work on the spray from one edge at a time.","Link turns, engaging each edge before the fall line."),
+ focusStep("First carves","Leave a thin track on both edges.","carveAcross rail","pour sidecut drinks","The tail follows the nose. Check the tracks from a safe stop and return to a larger sliding turn to slow down.","Use very mellow green terrain. Rail-to-rail turns are brief, so choose a slope where speed stays low.","D9 · R97–98,174–176","E","Hold a clean edge during a single traverse.","Roll between edges while keeping two clean arcs."),
+ focusStep("Small bumps","Stay balanced in choppy snow and over small bumps.","bumpTraverse bumpTop","cowboy rolls fish","Each leg absorbs the snow separately. The board stays in contact and the turn uses the top or side of the bump.",smallBumps,"D9 · R99–100","P","Let the legs soften over one small roll on a traverse.","Actively flex on the crests and extend into the troughs across several bumps."),
+ focusStep("Ride switch","Revisit the progression with the opposite foot leading.","switchStart switchOne switchLink","leaf garland fore","Link similar heel and toe turns switch, controlling speed through shape. Return to single turns if either side is rushed.","Start in a gentle beginner bowl. Practise single turns before linking on a groomed green.","D10 · R101–102,174","B","Find a relaxed, centred stance in a switch glide and traverse.","Keep the same centred balance through linked switch turns."),
+ focusStep("Lead a blue run","Read traffic and choose a visible stop.","leadLine shapes","follow planLine","They check uphill and their blind spot, complete turns to control speed and stop where others can see them.","Choose a suitable blue run. "+choose,"D9–10","T","Follow the instructor’s line and identify the stopping place.","Take a turn leading and choose the next visible stop.")
+];
+starts.five=[
+ focusStep("Long carves","Link long carved arcs and manage speed through the finish.","sidecut pour","carveAcross clock drinks","Look for pencil lines and a progressive flex after edge change. The board travels across the slope to manage speed.","Use a mellow green with space for long turns. Check uphill before riding across.","D11 · R97–98,176","E","Hold one clean arc on each edge separately.","Link full sidecut turns while gradually building and releasing edge angle."),
+ focusStep("Narrow corridor","Develop short, consistent turns in a confined line.","corridor fish","tornado lightsK rhythm","The rider stays inside the imagined lane with lower-body steering, steady speed and no upper-body counter-rotation.","Use a moderate, consistent pitch. Imagine a narrow lane on an open slope.","D11 · R174,178","T","Keep longer sideslips between turns in the lane.","Reduce the slips until short turns link at an even pace."),
+ focusStep("Mogul line","Choose a path through bumps and keep speed steady.","bumpTop bumpBeat","bumpTraverse tornado cowboy","The rider picks the next top or side, absorbs the terrain and links turns without accelerating.","Choose manageable bumps where everyone can follow the line and stay in sight.","D11 · R110","P","Practise absorption across the bumps on a traverse.","Keep each leg moving independently while turning over the bumps."),
+ focusStep("Soft snow","Adapt balance and turn shape to powder or cut-up snow.","fore softEdge","shapes follow varied","They look ahead and adapt pressure, speed and turn shape to keep moving as the snow changes.","Start on the groomed run. Use an adjacent patch of soft snow only where the group can return to the groomed surface.","D11 · R109–110","B","Compare fore, aft and centred balance on the groomed section.","Make small balance adjustments as the board enters and leaves softer snow."),
+ focusStep("Choose a line","Plan for the snow, traffic and terrain ahead.","planLine leadLine","partners shapes varied","They spot hazards from a safe position, choose turns that suit the conditions and stop in a visible place.",choose,"D11,13 · R108,178","T","Follow a partner’s path with space and match the timing.","Plan the direction changes, then lead the group to a visible stop.")
+];
+starts.six=[
+ focusStep("Carved arcs","Keep a clean edge while changing radius.","clock carveSize","sponsor drinks fish","The new edge engages above the fall line. Look for clean long and short tracks with the back foot following the front.","Use an easy groomed blue with room for arcs. Respect slow zones and other learners.","D13–14 · R107–108","E","Repeat long arcs and check where the edge engages.","Shorten the arcs while maintaining grip from the top of each turn."),
+ focusStep("Short-turn rhythm","Keep short turns uniform, then change the beat.","corridor countTurns","rhythm tornado fish","Short turns match in shape and size. The rider stays in control as the movement tempo changes.","Start on an open, moderate slope with a consistent pitch.","D14,18 · R108,178","T","Use a steady count through matching turns.","Change from four beats to three to two and back without losing control of speed."),
+ focusStep("Load and release","Use pressure to change the arc and carry flow into the next turn.","pump carveSize","pour cowboy sidecut","Watch the board tighten its arc as the rider flexes. The edge holds through the finish and the turns link smoothly.","Use open groomed terrain at moderate speed. Review sidecut turns on a mellow green.","R107–108,176–177 · D13","P","Compare flexion and extension in large sliding turns.","Apply the pressure changes to carved arcs and feel the board respond."),
+ focusStep("Changing snow","Choose the turn type and amount of edge to match the surface.","varied firm","softEdge shapes drinks","The rider uses small steering movements on firm snow and adapts balance and pressure in soft snow. Speed stays controlled.","Choose suitable snow for the group. Use only the tactic that matches the surface. Check changes in grip from a safe position.","D13 · R109–110","S","Use lower-joint steering for a rounded sliding turn.","Adapt steering and turn shape as the surface changes."),
+ focusStep("Bump rhythm","Link a chosen line while keeping the upper body quiet.","planLine bumpBeat","bumpTraverse bumpTop rhythm","Look for independent leg movement, steady speed and an even rhythm through the chosen line.","Inspect the line from a visible stop. Use bumps the whole group can manage.","D13–14 · R110","T","Count through matching turns on a familiar bump line.","Plan changes of direction over multiple bumps and hold the beat through them.")
+];
+const focusRoutes=[null,null,starts.two,starts.three,starts.four,starts.five,starts.six];
 function route(level,young) {
- return level===1 ? [...(young?starts.young:starts.standard), ...starts.control] : level===2?starts.two:starts.three;
+ return level===1 ? [...(young?starts.young:starts.standard), ...starts.control] : focusRoutes[level];
 }
 const warmups=[
  [["boots","freeze"],["freeze","boots"],["boots","freeze"]],
  [["lights","fuel","bugs"],["slow","lights","leaf"],["across","leaf","lights"]],
- [["follow","rhythm"],["follow","fore","rhythm"],["fore","follow","rhythm"]]
+ [["follow","rhythm"],["follow","fore","rhythm"],["fore","follow","rhythm"]],
+ [["follow","lightsK","rhythm"],["sync","follow","fish"],["fore","fish","rhythm"]],
+ [["cat","follow","rhythm"],["partners","tornado","sync"],["tornado","fore","partners"]],
+ [["rhythm","follow","cat"],["sync","tornado","partners"],["countTurns","fish","sync"]]
 ];
 const warmNotes=[
  "Boards off. Start gently and build up movement. Check fit, comfort and coordination.",
  "Use easy terrain. Start with familiar edge control and check both edges before attempting turns.",
- "Start on an easy, familiar run. Watch a few linked turns before choosing one focus."
+ "Start on an easy, familiar run. Watch a few linked turns before choosing one focus.",
+ "Start with familiar linked turns on easy terrain. Watch how the rider varies turn shape and stays balanced.",
+ "Warm up on a familiar, consistent pitch. Watch the rider’s line, speed and turn size.",
+ "Start on a familiar, even pitch. Compare the rhythm and control of long and short turns."
 ];
 const settings=[
  "Start on flat snow. Test the first glide yourself on a slight incline with a flat or rising runout. If you travel beyond 4–5 m or need your foot to stop, move to flatter terrain.",

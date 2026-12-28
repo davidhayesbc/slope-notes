@@ -17,7 +17,7 @@ const symbols={
 function icon(name){return '<svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">'+symbols[name]+'</svg>'}
 const details=(name,body,cls="panel")=>`<details class="${cls}"><summary>${name}</summary><div class="inside">${body}</div></details>`;
 const meta=`<div class="meta"><span>${icon('clock')} 9 am – 3 pm</span><span>${icon('group')} Up to 8 riders</span></div>`;
-function getLast(){try{const v=JSON.parse(localStorage.getItem("slope-notes:last"));if(v&&/^[123]$/.test(v.l)&&/^[012]$/.test(v.a)&&Number.isInteger(v.i))return v}catch{}}
+function getLast(){try{const v=JSON.parse(localStorage.getItem("slope-notes:last"));if(v&&Number.isInteger(v.l)&&levels[v.l-1]&&Number.isInteger(v.a)&&ages[v.a]&&Number.isInteger(v.i))return v}catch{}}
 function saveLast(l,a,i,y){try{localStorage.setItem("slope-notes:last",JSON.stringify({l,a,i,y}))}catch{}}
 function link(l,a,i=0,y=l===1&&a===0){return "#lesson/"+l+"/"+a+"/"+i+"/"+(y?"young":"standard")}
 function ageLinks(n){
@@ -27,7 +27,7 @@ function home(){
  const last=getLast();
  const resume=last&&route(last.l,last.y)[last.i];
  main.innerHTML=`<section class="hero"><div><div class="location">${icon("pin")} Whistler Blackcomb · CLC</div><h1>Lesson planner</h1>${meta}</div></section>
- <div class="sectionTitle"><h2>Choose a lesson</h2><span>WB Levels 1–3</span></div>
+ <div class="sectionTitle"><h2>Choose a lesson</h2><span>WB Levels 1–6</span></div>
  <div class="grid" aria-label="Age and ability">
  ${levels.map((n,j)=>`<section class="row level${j+1}"><div class="ability"><span class="badge">${j+1}</span><div><h3>${n}</h3><p>${entry[j]}</p></div></div>
  ${ageLinks(j+1)}</section>`).join("")}</div>
@@ -35,6 +35,13 @@ function home(){
  <div class="shortcuts"><a href="#library">${icon("search")} Find an exercise</a><a href="#levels">${icon("book")} Compare levels</a></div>`;
 }
 const alternateCues={
+ spray:{P:"Soften the legs just after the edge change.",T:"Compare when the spray begins on each side."},
+ rail:{T:"Shorten the time on each edge while keeping speed in check.",E:"Check for thin lines from both edges."},
+ pour:{P:"Keep the knees mobile so pressure builds smoothly."},
+ sidecut:{B:"Maintain equal balance between the feet.",P:"Keep the legs relaxed as pressure builds through the arc."},
+ drinks:{B:"Stay centred over the board as it tips."},
+ switchLink:{S:"Steer with hips and knees, keeping the shoulders quiet.",E:"Change from one edge to the other without catching.",P:"Soften the legs after the fall line.",T:"Match the duration of the two arcs."},
+ pump:{E:"Feel how flexing increases the edge angle and tightens the arc."},
  garland:{E:"Ease the edge to approach the fall line. Re-engage the same edge to slow.",T:"Coordinate the return across the slope with the board’s approach to the fall line."},
  staticEdge:{B:"Watch the hips stay under the shoulders on the toe edge."},
  fish:{T:"Look for the front foot steering first and the back foot following."},
@@ -119,7 +126,7 @@ function riderPrompts(l,list,to){
  return `<div class="prompts">${choices}</div>`;
 }
 function mixedGroup(now){
- const [skill,simple,challenge]=mixed[now.title];
+ const [skill,simple,challenge]=now.mix||mixed[now.title];
  return details("Mixed ability · "+skills[skill],`<p>Keep one goal and a shared regroup point. Use terrain everyone can manage.</p><p><b>Keep it simple</b> · ${simple}</p><p><b>Add a challenge</b> · ${challenge}</p>`,"panel mixed");
 }
 let huntIndex=0;
@@ -130,9 +137,11 @@ function huntPanel(){
 }
 function phaseNav(list,i,to,l){
  const group=[...new Set(list.map(s=>s.phase))];
+ const advanced=l>=4;
  return `<h2>QuickRide progression</h2>
- <p class="phaseIntro">Ask the rider, then check on snow. Tap a starting point or choose a skill below.</p>
- ${riderPrompts(l,list,to)}
+ ${advanced?`<p class="phaseIntro"><b>WB ${l} goal</b> · ${wbLevels[l-1].goal}</p>
+ <p>Build on linked turns in Flow. Pick a focus to suit the group and today’s snow.</p>`:
+ `<p class="phaseIntro">Ask the rider, then check on snow. Tap a starting point or choose a skill below.</p>${riderPrompts(l,list,to)}`}
  <div class="phaseNav">${group.map(n=>`<div class="phaseRow ${list[i].phase===n?"current":""}">
  <h3><span>${n}</span>${phases[n-1]}</h3>
  <div class="stages">${list.map((s,k)=>s.phase===n?`<a href="${to(k)}" aria-current="${k===i}">${({Basics:"Equipment",Sliding:"Straight glide",Flow:"Speed control"})[s.title]||s.title}</a>`:"").join("")}</div></div>`).join("")}</div>
@@ -144,11 +153,11 @@ const lifts=()=>details("Magic carpet & chair",`<p>Explain and observe loading a
 const wrapup=()=>details("Finish with S.P.I.N.",'<p>'+parentRecap+'</p>',"panel recap");
 function lesson(parts){
  const l=Number(parts[1]),a=Number(parts[2]);
- if(![1,2,3].includes(l)||![0,1,2].includes(a))return home();
+ if(!Number.isInteger(l)||!levels[l-1]||!Number.isInteger(a)||!ages[a])return home();
  const y=l===1&&a===0&&parts[4]!=="standard";
  const list=route(l,y),i=list[Number(parts[3])]?Number(parts[3]):0, now=list[i];
  const focusKeys=[...new Set(now.main.map(id=>library[id].focus[0]))];
- const limit=l===3?"Check the current school map. Only apricot-marked blue runs are permitted at this level.":l===2?"Green terrain only.":a===2?"Use the Olympic or Base 2 learning area.":"Stay in a designated Level 1 learning area.";
+ const limit=l>=4?"Check the current school map and terrain limits for this group.":l===3?"Check the current school map. Only apricot-marked blue runs are permitted at this level.":l===2?"Green terrain only.":a===2?"Use the Olympic or Base 2 learning area.":"Stay in a designated Level 1 learning area.";
  const to=k=>link(l,a,k,y);
  saveLast(l,a,i,y);
  main.innerHTML=`<article class="lesson level${l}">
@@ -161,7 +170,8 @@ function lesson(parts){
  ${huntPanel()}
  <section id="work">${phaseNav(list,i,to,l)}
  <div class="working"><h2>${now.title}</h2><p>${now.goal}</p><div class="focus"><span>Find more</span>${focusKeys.map(k=>'<a href="#library/'+k+'">'+skills[k]+'</a>').join("")}</div></div>
- <p class="terrain">${icon('pin')}<span>${settings[l-1]} <strong>${limit}</strong></span></p>
+ <p class="terrain">${icon('pin')}<span>${now.terrain||settings[l-1]} <strong>${limit}</strong></span></p>
+ ${now.title==="Ride switch"?details("QuickRide for switch",'<ol class="phaseList"><li><b>Basics</b> · Find a neutral stance with the other foot leading.</li><li><b>Sliding</b> · Glide switch to a gentle runout.</li><li><b>Control</b> · Pendulum, then traverse switch.</li><li><b>Turning</b> · Practise a switch garland, then single turns.</li><li><b>Flow</b> · Link switch turns and manage speed through shape.</li></ol>',"plain"):""}
  ${now.main.map(id=>card(id)).join("")}
  ${details("Alternatives & review ("+now.more.length+")",now.more.map(id=>card(id)).join(""),"panel alternatives")}
  ${mixedGroup(now)}
@@ -211,7 +221,7 @@ function exerciseList(focus){
     if(!e.game&&!originalWarm.has(e.id))return false;
     const mode=e.mode||(warmups[0].flat().includes(e.id)?"boots":"board");
     if(warmMode&&warmMode!==mode)return false;
-    if(warmAge!==""&&![1,2,3].some(l=>(mode==="boots"||l>1)&&warmPool(l,Number(warmAge),mode).includes(e.id)))return false;
+    if(warmAge!==""&&!levels.some((_,i)=>(mode==="boots"||i>0)&&warmPool(i+1,Number(warmAge),mode).includes(e.id)))return false;
    }
    if(scope==="appendix"&&!appendix7(e))return false;
    if(scope==="young"&&e.setup.startsWith("One foot"))return false;
@@ -238,7 +248,8 @@ function levelGuide(target){
    <div class="ability"><span class="badge">${label||n}</span><h2>${title}</h2></div>
    <p class="can">${ability}</p>
    ${goal?`<p class="aim"><strong>Working on</strong> ${goal}</p>`:""}
-   ${n<=levels.length?`${details("Ask the rider",riderPrompts(n),"plain")}<div class="lessonLinks"><span>Lesson</span>${ageLinks(n)}</div>`:""}
+   ${splits[n-1]?details("Ask the rider",riderPrompts(n),"plain"):""}
+   ${n<=levels.length?`<div class="lessonLinks"><span>Lesson</span>${ageLinks(n)}</div>`:""}
   </section>`;
  }).join("")}</div>
  <p class="note">Progress depends on confidence, age, coordination, strength and conditions. At Levels 5 and 6, choose tactics to suit the terrain and snow.</p></article>`;

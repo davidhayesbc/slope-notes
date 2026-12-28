@@ -1,5 +1,5 @@
 const prefix="slope-notes-"+self.registration.scope+"-";
-const version=prefix+"5";
+const version=prefix+"6";
 const base=new URL("./",self.location.href);
 const files=["index.html","style.css","content.js","plans.js","warmups.js","groups.js","app.js","peaks.svg","icon-192.png","icon-512.png","app.webmanifest"].map(s=>new URL(s,base).href);
 self.addEventListener("install",event=>event.waitUntil((async()=>{

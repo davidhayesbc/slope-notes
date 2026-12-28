@@ -36,9 +36,9 @@ h2{font-size:1.55rem}
 .level1{--accent:#baf2d8;--tint:#e2f8ef;--ink:#135749;--outline:#b2e2ce}
 .level2{--accent:#b9dfff;--tint:#e5f2ff;--ink:#104e89;--outline:#bfdcf4}
 .level3{--accent:#d7ccff;--tint:#f1edff;--ink:#4b3c8e;--outline:#d9d0f6}
-.level4{--accent:#ffdfae;--ink:#7c4309}
-.level5{--accent:#f3c8ed;--ink:#733667}
-.level6{--accent:#a1e7e9;--ink:#13585d}
+.level4{--accent:#ffdfae;--tint:#fff2da;--ink:#7c4309;--outline:#f0d6ac}
+.level5{--accent:#f3c8ed;--tint:#fcecf9;--ink:#733667;--outline:#e9c7e3}
+.level6{--accent:#a1e7e9;--tint:#dcf6f8;--ink:#13585d;--outline:#b0dfe3}
 .reference .description{padding:20px;scroll-margin:16px}
 .reference .ability{gap:12px}
 .reference .badge{height:40px;font-size:1.23rem}
@@ -234,9 +234,9 @@ a.prompt:hover{border-color:var(--blue)}
  .level1{--accent:#236054;--tint:#153c37;--ink:#adf7dd;--outline:#377264}
  .level2{--accent:#234f80;--tint:#163756;--ink:#bee2ff;--outline:#3a668f}
  .level3{--accent:#574680;--tint:#342d52;--ink:#e2d6ff;--outline:#625789}
- .level4{--accent:#664317;--ink:#ffe1ae}
- .level5{--accent:#64365e;--ink:#ffd8fd}
- .level6{--accent:#15515a;--ink:#b2f8f8}
+ .level4{--accent:#664317;--tint:#44311a;--ink:#ffe1ae;--outline:#866331}
+ .level5{--accent:#64365e;--tint:#42273f;--ink:#ffd8fd;--outline:#84567c}
+ .level6{--accent:#15515a;--tint:#15383e;--ink:#b2f8f8;--outline:#35737a}
  .row,.panel,.exercise,.resume,.filter,.phaseNav,dialog{background:var(--surface)}
  .switch,.phaseRow h3 span{background:#283c55}
  .switch a[aria-current=true],.modes button[aria-pressed=true]{background:#405b78;color:white}
