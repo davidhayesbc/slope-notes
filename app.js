@@ -279,16 +279,92 @@ document.addEventListener("click",e=>{
 });
 if("scrollRestoration" in history)history.scrollRestoration="manual";
 render();
-const statusButton=$("#status");
-statusButton.onclick=()=>$("#help").showModal();
-function state(text,explanation,ready=false){
- statusButton.innerHTML=(ready?icon("saved"):"")+text;$("#connection").textContent=explanation;
+const statusButton=$("#status"), checkButton=$("#checkUpdates"), checkLabel=$("#checkLabel");
+const runningVersion=$("#version").textContent;
+$("#runningVersion").textContent=runningVersion;
+function state(text,explanation){
+ $("#availability").textContent=text;
+ $("#connection").textContent=explanation;
 }
+statusButton.onclick=()=>$("#help").showModal();
 if("serviceWorker" in navigator&&location.protocol!=="file:"){
+ const sw=navigator.serviceWorker, running=Number(runningVersion.slice(1));
+ const message=$("#updateMessage");
+ let pending=0,checking=false,confirmInstall;
+ const installed=new Promise(resolve=>{confirmInstall=resolve});
+ function offerUpdate(release){
+  if(release<=running||release<pending)return;
+  pending=release;
+  confirmInstall();
+  checkLabel.textContent="Update ready";
+  message.textContent="Version "+release+" is saved. Reload when you’re ready to switch. Your favourites and current lesson will be kept.";
+  checkButton.textContent="Reload to use v"+release;
+  checkButton.disabled=false;
+ }
+ function inspect(worker){
+  if(!worker)return;
+  const channel=new MessageChannel();
+  const timer=setTimeout(()=>channel.port1.close(),5000);
+  channel.port1.onmessage=({data})=>{
+   clearTimeout(timer);
+   channel.port1.close();
+   if(sw.controller&&worker!==sw.controller)return;
+   if(!data.ready){state("Retry online","Reconnect and reload to save the app.");return}
+   state("Offline ready","Lessons and exercises are saved in this browser.");
+   offerUpdate(data.release);
+  };
+  worker.postMessage("installed",[channel.port2]);
+ }
+ sw.addEventListener("controllerchange",()=>inspect(sw.controller));
  state("Saving…","Waiting for the offline copy to finish.");
- navigator.serviceWorker.register("./sw.js",{updateViaCache:"none"}).then(()=>navigator.serviceWorker.ready).then(async reg=>{
- const channel=new MessageChannel();
- channel.port1.onmessage=e=>e.data?state("Offline ready","Lessons and exercises are saved in this browser.",true):state("Retry online","Reconnect and reload to save the app.");
- reg.active.postMessage("verify",[channel.port2]);
- }).catch(()=>state("Retry online","Offline setup failed. Reconnect and reload over HTTPS."));
-}else state("Offline setup","This preview works locally. For offline installation use HTTPS or localhost.");
+ const registration=sw.register("./sw.js",{updateViaCache:"none"}).then(()=>sw.ready).then(reg=>{
+  inspect(sw.controller||reg.active);
+  return reg;
+ }).catch(()=>{state("Retry online","Offline setup failed. Reconnect and reload over HTTPS.");return null});
+ async function checkForUpdates(){
+  if(checking||pending)return;
+  checking=true;
+  checkButton.disabled=true;
+  checkButton.textContent="Checking…";
+  message.textContent="Checking for updates…";
+  const abort=new AbortController();
+  const timer=setTimeout(()=>abort.abort(),15000);
+  const timeout=new Promise((_,reject)=>abort.signal.addEventListener("abort",()=>reject(Error("Timeout"))));
+  let latest;
+  try{
+   const response=await Promise.race([fetch("./?check-update="+Date.now(),{cache:"no-store",signal:abort.signal}),timeout]);
+   if(!response.ok)throw Error("Check failed");
+   const html=await response.text();
+   const remote=html.match(/<span id="version">v(\d+)<\/span>/);
+   if(!remote||Number(remote[1])<running)throw Error("Unexpected response");
+   latest=Number(remote[1]);
+   if(pending)return;
+   if(latest===running){
+    message.textContent="You’re up to date. This is the latest version of Slope Notes.";
+   }else{
+    message.textContent="Version "+latest+" is available. Downloading for offline use…";
+    const reg=await Promise.race([registration,timeout]);
+    if(!reg)throw Error("Offline setup unavailable");
+    await Promise.race([reg.update(),timeout]);
+    if(!pending)inspect(sw.controller||reg.active);
+    // Installation can finish after update() resolves. Only the new worker
+    // can confirm that the whole release is cached and ready for a reload.
+    await Promise.race([installed,timeout]);
+   }
+  }catch{
+   if(!pending)message.textContent=latest>running
+    ?"Version "+latest+" is available. Couldn’t finish the download. Try again when connected."
+    :navigator.onLine?"Couldn’t check for updates. Check your connection and try again.":"You’re offline. Reconnect to check for updates.";
+  }finally{
+   clearTimeout(timer);
+   checking=false;
+   if(!pending){checkButton.disabled=false;checkButton.textContent="Check again"}
+  }
+ }
+ statusButton.onclick=()=>{$("#help").showModal();checkForUpdates()};
+ checkButton.onclick=()=>pending?location.reload():checkForUpdates();
+}else{
+ $("#updates").hidden=true;
+ checkLabel.textContent="Offline information";
+ state("Local preview","Open the hosted app to check for updates.");
+}

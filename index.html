@@ -21,11 +21,19 @@
 <header><div class="wrap head">
 <a class="brand" href="#home" aria-label="Slope Notes home"><img width="38" height="38" src="./icon-192.png" alt="">Slope Notes</a>
 <nav aria-label="Main"><a href="#home">Lessons</a><a href="#library">Exercises</a><a href="#levels">Levels</a></nav>
-<button id="status" aria-label="Offline and installation information">Offline setup</button>
+<button id="status" aria-haspopup="dialog" aria-controls="help">
+ <span class="statusLine"><span id="version">v7</span> · <span id="availability">Offline setup</span></span>
+ <span id="checkLabel">Check for updates</span>
+</button>
 </div></header>
 <main id="main" tabindex="-1" class="wrap"></main>
-<dialog id="help"><form method="dialog"><button class="soft">Close</button></form>
-<h2>Use on the mountain</h2><p id="connection"></p>
+<dialog id="help" aria-labelledby="helpTitle">
+<form method="dialog"><h2 id="helpTitle">Slope Notes <span id="runningVersion"></span></h2><button class="soft">Close</button></form>
+<section id="updates">
+ <p id="updateMessage" role="status" aria-live="polite"></p>
+ <button id="checkUpdates" class="primary" type="button">Check for updates</button>
+</section>
+<h3>Use on the mountain</h3><p id="connection"></p>
 <p>Open the hosted app over HTTPS while connected. Wait for “Offline ready”. Add it to your home screen using your browser’s share or install menu. Open the installed app once online, then test in airplane mode.</p>
 <p>Lessons, exercises and favourites stay in this browser. Clearing site data removes the offline copy, favourites and last lesson.</p></dialog>
 <div id="notice" role="status"></div>
