@@ -268,3 +268,46 @@ a.prompt:hover{border-color:var(--blue)}
  dialog::backdrop{background:#020914bb}
  :focus-visible{outline-color:#ffc66b}
 }
+.guide{margin:15px 0;background:var(--surface,white);border:1px solid var(--line);border-radius:14px}
+.guide+.sectionTitle{margin-top:20px}
+.guide>summary,.movement>summary{display:flex;align-items:center;gap:9px;color:var(--blue);min-height:46px;padding:12px 38px 12px 15px}
+.guide>summary:after,.movement>summary:after{top:50%;margin-top:-7px;border-color:currentColor}
+.guide[open]>summary:after,.movement[open]>summary:after{top:50%;margin-top:-2px}
+.guideBody{padding:0 15px 6px}
+.guideBody>p{color:var(--muted);margin:0 0 12px;font-size:.96rem}
+.guideBody label{display:flex;gap:10px;align-items:center;margin-bottom:14px;font-size:.94rem;font-weight:600}
+.guideBody select{flex:1;min-width:0;padding-right:32px}
+.observation{border-top:1px solid var(--line)}
+.observation>summary{padding:12px 28px 12px 0;line-height:1.32}
+.observation>summary:after{right:6px}
+.observation>summary small{display:block;font-size:.83rem;color:var(--muted);margin-bottom:3px}
+.observation[open]>summary{color:var(--blue)}
+.advice p{margin:0 0 12px}
+.advice .say{margin:12px 0}
+.advice h3{font-size:1rem;margin:16px 0 0}
+.advice{padding-bottom:6px}
+.item:has(.movement){margin:12px 0;border:1px solid var(--line);background:var(--surface,white);border-radius:16px;box-shadow:0 2px 3px #133e6505}
+.item:has(.movement)>.exercise{margin:0;border:0;box-shadow:none}
+.movement{border-top:1px solid var(--line)}
+.movement>summary{padding:9px 38px 9px 16px;min-height:44px;font-size:.91rem}
+.movement>summary:after{right:16px}
+.enlarge{display:block;background:none;border:0;width:100%;padding:0 12px 12px;color:var(--navy)}
+.enlarge>span{display:inline-block;font-size:.925rem;font-weight:650;color:var(--blue);padding:7px}
+.drawing figure,.expandedDrawing figure{margin:0 auto;max-width:400px;text-align:center}
+.viewAngle{font-size:.84rem;font-weight:650;color:var(--muted);margin:2px 0 8px}
+.drawing svg,.expandedDrawing svg{display:block;width:100%;height:auto;margin:auto}
+.drawing figcaption,.expandedDrawing figcaption{margin:12px 2px 0;line-height:1.4;font-size:1rem;font-weight:550}
+#diagramViewer{width:min(98vw,780px);max-width:98vw;padding:12px 4px 18px;max-height:96dvh}
+#diagramViewer form{margin:0 10px 12px}
+#diagramViewer h2{line-height:1.2}
+.expandedDrawing figure{max-width:100%}
+.expandedDrawing figcaption{font-size:1.15rem;margin-inline:12px}
+@media(orientation:landscape) and (max-height:540px){
+ #diagramViewer[open]{display:grid;grid-template-columns:58% 1fr;gap:8px 14px;padding:6px 12px 6px 6px;align-items:center}
+ #diagramViewer form{grid-area:1 / 2;margin:0;align-self:start}
+ #diagramViewer h2{font-size:1rem}
+ .expandedDrawing,.expandedDrawing figure{display:contents}
+ .expandedDrawing svg{grid-area:1 / 1 / 4 / 2;max-height:calc(96dvh - 12px)}
+ .expandedDrawing .viewAngle{align-self:end;text-align:center}
+ .expandedDrawing figcaption{align-self:start;margin:0;font-size:1rem;text-align:center}
+}

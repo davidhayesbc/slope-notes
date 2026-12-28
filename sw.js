@@ -1,8 +1,8 @@
 const prefix="slope-notes-"+self.registration.scope+"-";
-const release=7;
+const release=8;
 const version=prefix+release;
 const base=new URL("./",self.location.href);
-const files=["index.html","style.css","content.js","plans.js","warmups.js","groups.js","app.js","peaks.svg","icon-192.png","icon-512.png","app.webmanifest"].map(s=>new URL(s,base).href);
+const files=["index.html","style.css","content.js","plans.js","warmups.js","groups.js","coaching.js","app.js","peaks.svg","icon-192.png","icon-512.png","app.webmanifest"].map(s=>new URL(s,base).href);
 self.addEventListener("install",event=>event.waitUntil((async()=>{
  const cache=await caches.open(version);
  // A fresh URL per release also avoids stale files at the hosting edge.

@@ -27,6 +27,7 @@ function home(){
  const last=getLast();
  const resume=last&&route(last.l,last.y)[last.i];
  main.innerHTML=`<section class="hero"><div><div class="location">${icon("pin")} Whistler Blackcomb · CLC</div><h1>Lesson planner</h1>${meta}</div></section>
+ ${coachGuide()}
  <div class="sectionTitle"><h2>Choose a lesson</h2><span>WB Levels 1–6</span></div>
  <div class="grid" aria-label="Age and ability">
  ${levels.map((n,j)=>`<section class="row level${j+1}"><div class="ability"><span class="badge">${j+1}</span><div><h3>${n}</h3><p>${entry[j]}</p></div></div>
@@ -87,7 +88,7 @@ function card(id,selected=""){
  `<p><b>Purpose</b> · ${e.goal}</p><div class="say"><span>Try saying</span>“${e.say}”</div><p><b>Look for</b> · ${e.watch}</p>
  <div class="focus"><span>Primary skill</span> <a href="#library/${e.focus[0]}">${skills[e.focus[0]]}</a></div>
  ${second.map(s=>`<div class="focus"><span>Also develops</span> <a href="#library/${s}">${skills[s]}</a></div><p class="altcue">${alternateCues[id][s]}</p>`).join("")}
- `,"exercise")+"</div>";
+ `,"exercise")+movement(id)+"</div>";
 }
 function showWarm(l,a){
  const deck=warmChoice(l,a),state=warmState.get(l+"-"+a);
@@ -171,6 +172,7 @@ function lesson(parts){
  <section id="work">${phaseNav(list,i,to,l)}
  <div class="working"><h2>${now.title}</h2><p>${now.goal}</p><div class="focus"><span>Find more</span>${focusKeys.map(k=>'<a href="#library/'+k+'">'+skills[k]+'</a>').join("")}</div></div>
  <p class="terrain">${icon('pin')}<span>${now.terrain||settings[l-1]} <strong>${limit}</strong></span></p>
+ ${coachGuide(now)}
  ${now.title==="Ride switch"?details("QuickRide for switch",'<ol class="phaseList"><li><b>Basics</b> · Find a neutral stance with the other foot leading.</li><li><b>Sliding</b> · Glide switch to a gentle runout.</li><li><b>Control</b> · Pendulum, then traverse switch.</li><li><b>Turning</b> · Practise a switch garland, then single turns.</li><li><b>Flow</b> · Link switch turns and manage speed through shape.</li></ol>',"plain"):""}
  ${now.main.map(id=>card(id)).join("")}
  ${details("Alternatives & review ("+now.more.length+")",now.more.map(id=>card(id)).join(""),"panel alternatives")}
@@ -199,9 +201,10 @@ function exerciseList(focus){
  if(!Object.hasOwn(skills,focus))focus="";
  main.innerHTML=`<article class="collection"><h1>Exercise library</h1>
  <p>Find a tactic by skill, name or cue. Tap a result for coaching notes.</p>
+ ${coachGuide()}
  <div class="filter"><label class="search">${icon("search")}<input id="query" type="search" aria-label="Search exercises" placeholder="Search exercises and cues"></label>
  <div class="stages" aria-label="Filter by skill">${["",...Object.keys(skills)].map(k=>`<a aria-current="${focus===k}" href="#library${k?"/"+k:""}">${skills[k]||"All skills"}</a>`).join("")}</div>
- <div class="filters"><select id="scope" aria-label="Exercise type"><option value="all">All exercises</option><option value="warm">Warm-ups</option><option value="hunt">Scavenger hunt</option><option value="appendix">Tactics glossary</option><option value="aids">No extra aids</option><option value="young">Exclude one-foot tasks</option></select>
+ <div class="filters"><select id="scope" aria-label="Exercise type"><option value="all">All exercises</option><option value="diagram">With diagrams</option><option value="warm">Warm-ups</option><option value="hunt">Scavenger hunt</option><option value="appendix">Tactics glossary</option><option value="aids">No extra aids</option><option value="young">Exclude one-foot tasks</option></select>
  <label class="favOnly"><input type="checkbox" id="onlyFavs" ${favOnly?"checked":""}> Favourites</label><button class="soft" id="reset">Reset</button></div>
  <div id="warmFilters" hidden><select id="age" aria-label="Warm-up age"><option value="">All ages</option>${ages.map((age,i)=>`<option value="${i}">${groups[i]} ${age}</option>`).join("")}</select>
  <select id="mode" aria-label="Warm-up equipment"><option value="">Boots or board</option><option value="boots">In boots</option><option value="board">On board</option></select></div></div>
@@ -217,6 +220,7 @@ function exerciseList(focus){
    if(focus&&!e.focus.includes(focus))return false;
    if(favOnly&&!favourites.has(e.id))return false;
    if(scope==="hunt"&&!e.hunt)return false;
+   if(scope==="diagram"&&!diagrams[e.id])return false;
    if(scope==="warm"){
     if(!e.game&&!originalWarm.has(e.id))return false;
     const mode=e.mode||(warmups[0].flat().includes(e.id)?"boots":"board");
